@@ -1,0 +1,338 @@
+/* ==========================================================================
+   repo-pages.css — projects page as repositories, skills page as a git diff.
+   ========================================================================== */
+
+/* ---- Projects: repo header ---------------------------------------------- */
+.repo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.repo-head__path {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.repo-head__badge {
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.repo-head__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.repo-head__meta i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--repo-dot, var(--accent));
+}
+
+/* ---- Projects: filters as branches -------------------------------------- */
+body[data-page="projects"] .filter-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+}
+
+body[data-page="projects"] .filter-btn::before {
+  content: "\2387";
+  content: "\2387" / "";
+  margin-right: 7px;
+  opacity: 0.55;
+}
+
+body[data-page="projects"] .filter-btn[aria-pressed="true"]::before {
+  content: "*";
+  content: "*" / "";
+  opacity: 1;
+}
+
+body[data-page="projects"] .filter-result {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ---- Projects: commits inside a case study ------------------------------ */
+.case-log {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.case-log__cmd {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.case-log ol {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.case-dialog__body .case-log li {
+  margin: 0;
+  padding: 0;
+}
+
+.case-log a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 14px 8px 38px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  transition: background-color 0.2s ease;
+}
+
+.case-log a::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.case-log li:not(:last-child) a::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 25px;
+  bottom: -12px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.case-log a:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.case-log a:hover::before {
+  background: var(--accent);
+}
+
+.case-log code {
+  font: inherit;
+  color: var(--accent);
+}
+
+body[data-page="projects"] .case-dialog[open] {
+  animation: none;
+}
+
+/* ---- Skills: git diff ---------------------------------------------------- */
+.diff-stat {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.diff-stat__cmd {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.diff-stat__row {
+  display: grid;
+  grid-template-columns: minmax(0, 19ch) auto 1fr;
+  gap: 12px;
+  padding: 3px 0;
+  color: var(--text);
+}
+
+.diff-stat__bar {
+  letter-spacing: 2px;
+}
+
+.diff-add { color: var(--accent); }
+.diff-wip { color: var(--ember); }
+.diff-ctx { color: var(--muted); }
+
+.diff-stat__total {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+body[data-page="skills"] .skills-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+body[data-page="skills"] .skills-grid > .skill-group {
+  grid-column: auto;
+  grid-row: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.hunk-head {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.hunk-head b {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+body[data-page="skills"] .skill-group__head {
+  padding: 18px 18px 0;
+}
+
+body[data-page="skills"] .skill-group__note {
+  padding: 0 18px;
+  margin-bottom: 14px;
+}
+
+body[data-page="skills"] .skill-list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+body[data-page="skills"] .skill-list li {
+  --line-color: var(--accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 2px 18px;
+  align-items: baseline;
+  margin: 0;
+  padding: 11px 18px 11px 46px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 3px 0 0 var(--line-color);
+  background: color-mix(in srgb, var(--line-color) 7%, transparent);
+  transition: background-color 0.2s ease, opacity 0.45s ease, translate 0.45s var(--ease-out);
+}
+
+body[data-page="skills"] .skill-list li + li {
+  border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+body[data-page="skills"] .skill-list li:hover {
+  background: color-mix(in srgb, var(--line-color) 13%, transparent);
+}
+
+body[data-page="skills"] .skill-list li::before {
+  content: "+";
+  content: "+" / "";
+  position: absolute;
+  left: 20px;
+  top: 11px;
+  font-family: var(--font-mono);
+  color: var(--line-color);
+}
+
+body[data-page="skills"] .skill-list li[data-diff="wip"] {
+  --line-color: var(--ember);
+}
+
+body[data-page="skills"] .skill-list li[data-diff="wip"]::before {
+  content: "~";
+  content: "~" / "";
+}
+
+body[data-page="skills"] .skill-list li[data-diff="ctx"] {
+  --line-color: var(--muted);
+}
+
+body[data-page="skills"] .skill-list li[data-diff="ctx"]::before {
+  content: "";
+}
+
+body[data-page="skills"] .skill-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0;
+}
+
+body[data-page="skills"] .skill-row__evidence {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+body[data-page="skills"] .skill-row__evidence::before {
+  content: "// ";
+  content: "// " / "";
+}
+
+.skill-row__evidence a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.skill-row__evidence a:hover {
+  color: var(--accent);
+}
+
+body[data-page="skills"] .skill-group__closing {
+  margin: 0;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* lines wait for their hunk to scroll in; set by skills.js only */
+.diff-armed .skill-group:not(.is-applied) .skill-list li {
+  opacity: 0;
+  translate: -10px 0;
+}
+
+@media (max-width: 700px) {
+  body[data-page="skills"] .skill-list li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 38px;
+  }
+
+  body[data-page="skills"] .skill-list li::before {
+    left: 16px;
+  }
+
+  .diff-stat__row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+}

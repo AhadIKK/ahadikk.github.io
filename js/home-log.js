@@ -2,7 +2,6 @@
    home-log.js — homepage as a commit history
    1. Intro: a commit message types out, then the real headline rises in.
    2. Branch rail: each section's piece of the line fills as you scroll.
-   3. Repo dates: refreshed from GitHub, with the dates in the HTML as fallback.
    ========================================================================== */
 (function () {
   "use strict";
@@ -120,42 +119,5 @@
         onLeaveBack: function () { row.classList.remove("is-on"); }
       });
     });
-  }
-
-  /* ---- 3. Repo dates ----------------------------------------------------- */
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-  function paint(dates) {
-    document.querySelectorAll("[data-pushed]").forEach(function (el) {
-      var iso = dates[el.getAttribute("data-pushed")];
-      var d = iso ? new Date(iso) : null;
-      if (!d || isNaN(d)) return;
-      var text = MONTHS[d.getMonth()] + " " + d.getFullYear();
-      if (el.hasAttribute("data-day")) text = d.getDate() + " " + text;
-      el.textContent = text;
-    });
-  }
-
-  var cached = null;
-  try { cached = JSON.parse(sessionStorage.getItem("aai-repos") || "null"); } catch (e) { /* ignore */ }
-
-  if (cached) {
-    paint(cached);
-  } else if (window.fetch && location.protocol !== "file:") {
-    var get = function (url) {
-      return fetch(url).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      });
-    };
-    Promise.all([
-      get("https://api.github.com/users/AhadIKK/repos?per_page=30"),
-      get("https://api.github.com/repos/Fizan-Feroz/SynCura")
-    ]).then(function (res) {
-      var dates = {};
-      res[0].concat([res[1]]).forEach(function (repo) { dates[repo.name] = repo.pushed_at; });
-      try { sessionStorage.setItem("aai-repos", JSON.stringify(dates)); } catch (e) { /* ignore */ }
-      paint(dates);
-    }).catch(function () { /* the dates in the HTML stay */ });
   }
 })();

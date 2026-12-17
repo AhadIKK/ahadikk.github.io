@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/repo-pages.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 
@@ -288,6 +289,7 @@
 
         <div class="project-grid">
           <article class="project-card project-card--featured" id="commitit" data-project-card data-categories="web tools" data-reveal>
+            <div class="repo-head"><span class="repo-head__path">AhadIKK/CommitIt</span><span class="repo-head__badge">public</span><span class="repo-head__meta"><i style="--repo-dot:#3178c6" aria-hidden="true"></i>TypeScript · pushed <span data-pushed="CommitIt">Nov 2026</span></span></div>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Stylised CommitIt commit graph and chat notification">
             <defs>
@@ -353,6 +355,7 @@
           </article>
 
           <article class="project-card" id="orchestrate" data-project-card data-categories="ai tools" data-reveal>
+            <div class="repo-head"><span class="repo-head__path">AhadIKK/claude-orchestrate</span><span class="repo-head__badge">public</span><span class="repo-head__badge">MIT</span><span class="repo-head__meta"><i style="--repo-dot:#5391fe" aria-hidden="true"></i>PowerShell · pushed <span data-pushed="claude-orchestrate">Dec 2026</span></span></div>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Diagram of one advisor agent directing three worker agents">
             <rect width="640" height="400" fill="#081112"/>
@@ -405,6 +408,7 @@
           </article>
 
           <article class="project-card" id="syncura" data-project-card data-categories="web ai" data-reveal>
+            <div class="repo-head"><span class="repo-head__path">Fizan-Feroz/SynCura</span><span class="repo-head__badge">team repo</span><span class="repo-head__meta"><i aria-hidden="true"></i>Front end · updated <span data-pushed="SynCura">Dec 2026</span></span></div>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Stylised ICU monitor waveform interface">
             <defs>
@@ -474,6 +478,7 @@
           </article>
 
           <article class="project-card" id="drone" data-project-card data-categories="hardware" data-reveal>
+            <div class="repo-head"><span class="repo-head__path">~/workbench/drone</span><span class="repo-head__badge">hardware</span><span class="repo-head__meta"><i style="--repo-dot:var(--ember)" aria-hidden="true"></i>built by hand</span></div>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Top-down technical drawing of a custom-built drone">
             <defs>
@@ -582,6 +587,15 @@
         <h3>Where it is today</h3>
         <p>Public and MIT-licensed. Developed and tested on Windows; macOS and Linux support is still experimental.</p>
       </div>
+      <div class="case-log">
+        <p class="case-log__cmd">$ git log --oneline <span aria-hidden="true">#</span> a few of my commits</p>
+        <ol>
+          <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/d2d4be5" target="_blank" rel="noopener noreferrer"><code>d2d4be5</code><span>feat: swarms - many briefs at once, each on its own worker and model</span></a></li>
+          <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/48b5014" target="_blank" rel="noopener noreferrer"><code>48b5014</code><span>feat: /orchestrate:models test; free defaults from tested models</span></a></li>
+          <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/d1a76c2" target="_blank" rel="noopener noreferrer"><code>d1a76c2</code><span>feat: sessions page for every worker in every project</span></a></li>
+          <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/2389fc5" target="_blank" rel="noopener noreferrer"><code>2389fc5</code><span>feat: /orchestrate:models shows and switches worker models</span></a></li>
+        </ol>
+      </div>
     </template>
 
     <template id="case-commitit">
@@ -609,6 +623,15 @@
         <h3>Outcome</h3>
         <p>Shipped as a public TypeScript repository at github.com/AhadIKK/CommitIt. The build sits alongside my GitHub Pull Shark achievement — earned for pull-request activity, not as a user metric for this project.</p>
       </div>
+      <div class="case-log">
+        <p class="case-log__cmd">$ git log --oneline <span aria-hidden="true">#</span> a few of my commits</p>
+        <ol>
+          <li><a href="https://github.com/AhadIKK/CommitIt/commit/86ed8b2" target="_blank" rel="noopener noreferrer"><code>86ed8b2</code><span>Replace bottom-left theme controls with top-right 3-way switcher (day/night/follow device)</span></a></li>
+          <li><a href="https://github.com/AhadIKK/CommitIt/commit/7500fb4" target="_blank" rel="noopener noreferrer"><code>7500fb4</code><span>Make the dashboard work on phones and tablets</span></a></li>
+          <li><a href="https://github.com/AhadIKK/CommitIt/commit/ca047be" target="_blank" rel="noopener noreferrer"><code>ca047be</code><span>Make a secret alert read like an incident</span></a></li>
+          <li><a href="https://github.com/AhadIKK/CommitIt/commit/2033c33" target="_blank" rel="noopener noreferrer"><code>2033c33</code><span>Scan the diff, not just the commit message</span></a></li>
+        </ol>
+      </div>
       <div class="case-cta">
         <a class="btn btn--primary btn--sm" data-link="commitit" href="https://github.com/AhadIKK/CommitIt" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
         <button class="btn btn--secondary btn--sm" type="button" data-close-case>Back to projects</button>
@@ -631,6 +654,14 @@
       <div>
         <h3>Outcome</h3>
         <p>The source is public in the team repository. I'm careful here: this is a team build, and my contribution is the front end. No invented clinical claims or metrics.</p>
+      </div>
+      <div class="case-log">
+        <p class="case-log__cmd">$ git log --oneline <span aria-hidden="true">#</span> a few of my commits</p>
+        <ol>
+          <li><a href="https://github.com/Fizan-Feroz/SynCura/commit/9c62373" target="_blank" rel="noopener noreferrer"><code>9c62373</code><span>feat(frontend): add two-stage persistence filter for the critical siren</span></a></li>
+          <li><a href="https://github.com/Fizan-Feroz/SynCura/commit/cd4eb1f" target="_blank" rel="noopener noreferrer"><code>cd4eb1f</code><span>fix(sfx): reliable critical siren plus escalating glow on critical beds</span></a></li>
+          <li><a href="https://github.com/Fizan-Feroz/SynCura/commit/de24cf3" target="_blank" rel="noopener noreferrer"><code>de24cf3</code><span>feat(sfx): sound alert system with warning/critical cues and toggle</span></a></li>
+        </ol>
       </div>
       <div class="case-cta">
         <a class="btn btn--primary btn--sm" data-link="syncura" href="https://github.com/Fizan-Feroz/SynCura" target="_blank" rel="noopener noreferrer">View team repository <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
@@ -717,6 +748,8 @@
   <script src="js/vendor/jquery.min.js" defer></script>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/Flip.min.js" defer></script>
+  <script src="js/repos.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/animations.js" defer></script>
     <script src="js/projects.js" defer></script>

@@ -45,7 +45,7 @@ The site is **plain HTML5, CSS3, JavaScript and jQuery** — no React, no build 
 - **Accessible case-study dialogs** — native `<dialog>`, focus return, Esc/backdrop close, deep links like `projects.html#commitit`.
 - **Contact form** — inline validation, `aria-invalid`, `aria-describedby`, keyboard-friendly errors, Formspree post or `mailto:` fallback.
 - **Theme system** — dark-first identity with a full light theme. First visit follows `prefers-color-scheme`; the toggle is saved in `localStorage`; the theme is applied before first paint to prevent a flash.
-- **Motion with a safety net** — preloader, GSAP reveals, typing effect, counters, skill meters, timeline draw, card tilt, magnetic buttons, page transitions. All disabled or reduced under `prefers-reduced-motion`; content has a visibility fallback.
+- **Motion with a safety net** — preloader, GSAP reveals, a commit intro, a scroll-drawn branch line, a git-diff skills reveal, timeline draw, card tilt, magnetic buttons, page transitions. All disabled or reduced under `prefers-reduced-motion`; content has a visibility fallback.
 - **Print / share / SEO** — A4 print CSS, designed `og.png` 1200×630, favicon, web manifest, `sitemap.xml`, `robots.txt`, JSON-LD `Person`, canonical URLs.
 - **Accessibility** — skip link, one `h1` per page, correct heading order, visible focus, labelled fields, 4.5:1 contrast, no keyboard traps. Audit: axe 0 issues; Lighthouse Accessibility 100.
 
@@ -58,7 +58,7 @@ The site is **plain HTML5, CSS3, JavaScript and jQuery** — no React, no build 
 | Markup | HTML5 | Required by the brief; semantic elements are the rubric |
 | Styling | CSS3 modules | Readable for a viva: tokens, base, layout, components, pages, animations, print |
 | Behaviour | Vanilla JS + jQuery 3.7.1 | jQuery for DOM/filter/form behaviour, as requested |
-| Motion | GSAP 3.12 + ScrollTrigger | Smooth transforms, stagger, parallax, timeline draw |
+| Motion | GSAP 3.13 + ScrollTrigger (+ Flip on the projects page) | Smooth transforms, stagger, parallax, timeline draw |
 | Fonts | Bricolage Grotesque, Manrope, JetBrains Mono | Self-hosted (WOFF2) for performance and offline use |
 | Icons | Inline SVG | No external request; no emoji-as-icons |
 | Hosting | GitHub Pages (primary), Netlify (backup) | Free static hosting, custom 404 |
@@ -167,7 +167,7 @@ The included PDF has been regenerated from the current profile data, so it carri
 
 ### Why the skills page has no invented percentages
 
-The brief said not to guess skill levels. Rather than print made-up numbers, the skills page labels each item with evidence: **Shipped**, **Certified**, **Taught**, **Used**, or **In progress**. The animated meters are evidence signals, not levels. If you later want numeric bars, add a `level` value to each skill row in `skills.html` and set `width`/`scaleX` in CSS — but do not publish a number you cannot defend in a viva.
+The brief said not to guess skill levels. Rather than print made-up numbers, the skills page labels each item with evidence: **Shipped**, **Certified**, **Taught**, **Used**, or **In progress**. The page is presented as a git diff; `js/skills.js` computes every count from the rows in `skills.html`. Do not publish a skill level you cannot defend in a viva.
 
 ### Update the canonical / social URLs
 
@@ -406,7 +406,7 @@ On the first visit the site follows the operating system’s `prefers-color-sche
 
 **1:00 — Projects.** Open Projects. Click **AI** and explain the jQuery filter and live result count. Open **CommitIt** and walk through problem → approach → stack → my role → outcome. “For Syncura I’m explicit that I was the front-end contributor, not the owner; the repo belongs to the team. claude-orchestrate is my Claude Code plugin, and the drone is the hardware project.”
 
-**1:30 — Skills.** Open Skills. “I did not invent percentages. Each skill is labelled Shipped, Certified, Taught, Used or In progress, with the evidence beside it. The meters animate as evidence signals.”
+**1:30 — Skills.** Open Skills. “I did not invent percentages. Each skill is labelled Shipped, Certified, Taught, Used or In progress, with the evidence beside it. It is laid out as a git diff, and the counts are calculated from the page itself.”
 
 **1:45 — Achievements.** Open Activities. “IEEE Week 2026 — eight event formats plus the Counter Strike tournament, the 30 Days Coding Challenge, EmbedThon registration, and a two-hour Gen-AI workshop.”
 
