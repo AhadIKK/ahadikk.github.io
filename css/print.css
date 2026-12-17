@@ -79,7 +79,7 @@
     width: 210mm !important;
     min-height: 296mm !important;
     margin: 0 !important;
-    padding: 11mm 13mm 9mm !important;
+    padding: 8mm 13mm 6mm !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: #ffffff !important;
@@ -130,7 +130,7 @@
   }
 
   .resume-section {
-    margin-top: 3.4mm;
+    margin-top: 2.3mm;
   }
 
   .resume-section__title {
@@ -154,9 +154,13 @@
     line-height: 1.42;
   }
 
+  /* A4 is narrower than the mobile breakpoint, so keep entries on one row. */
   .resume-entry {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: start;
     gap: 4mm;
-    padding: 1.5mm 0;
+    padding: 0.9mm 0;
     border-bottom: 0.4pt dotted #cccccc;
   }
 
@@ -173,6 +177,7 @@
   }
 
   .resume-entry__meta {
+    text-align: right;
     color: #4b4b4b !important;
     font-size: 7.2pt;
   }
@@ -219,11 +224,11 @@
   }
 
   .resume-projects {
-    gap: 2mm;
+    gap: 1.2mm;
   }
 
   .resume-project {
-    padding-bottom: 1.6mm;
+    padding-bottom: 0.9mm;
     border-bottom: 0.4pt dotted #cccccc;
   }
 
