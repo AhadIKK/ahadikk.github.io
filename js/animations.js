@@ -47,23 +47,6 @@
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  /* ---- Hero entrance ---------------------------------------------------- */
-  var hero = document.querySelector(".hero");
-  if (hero) {
-    var tl = gsap.timeline({
-      defaults: { ease: "power3.out", duration: 0.9 },
-      delay: 0.18
-    });
-
-    tl.from(".hero__eyebrow", { y: 16, autoAlpha: 0, duration: 0.55 })
-      .from(".hero__title .line", { y: 54, autoAlpha: 0, stagger: 0.09, duration: 1 }, "-=0.25")
-      .from(".hero__role", { y: 18, autoAlpha: 0, duration: 0.65 }, "-=0.45")
-      .from(".hero__copy", { y: 18, autoAlpha: 0, duration: 0.65 }, "-=0.5")
-      .from(".hero__actions .btn", { y: 16, autoAlpha: 0, stagger: 0.08, duration: 0.55 }, "-=0.42")
-      .from(".hero__proof", { y: 12, autoAlpha: 0, duration: 0.55 }, "-=0.38")
-      .from(".hero__stage", { y: 30, autoAlpha: 0, duration: 1 }, "-=0.7");
-  }
-
   /* ---- Scroll reveals --------------------------------------------------- */
   if (ScrollTrigger) {
     var revealItems = gsap.utils.toArray("[data-reveal]");

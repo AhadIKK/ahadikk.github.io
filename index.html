@@ -31,18 +31,32 @@
 
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/home-log.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 
   <script>
     (function () {
       document.documentElement.classList.add("js");
+
+      /* Play the intro once per session, at the top of the page, with motion
+         allowed. The timeout is a failsafe if the scripts never arrive. */
+      try {
+        if (!sessionStorage.getItem("aai-intro") && !location.hash &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("intro-pending");
+          setTimeout(function () {
+            document.documentElement.classList.remove("intro-pending");
+          }, 3500);
+        }
+      } catch (error) { /* private mode */ }
 
       /* A direct open or refresh gets the full name + logo intro. The
          one-shot flag is only written when an internal page link is clicked,
@@ -266,22 +280,24 @@
   </dialog>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero log-section" aria-labelledby="hero-title">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container hero__shell">
+        <div class="log-rail" aria-hidden="true"><i></i></div><span class="log-dot" aria-hidden="true"></span>
         <div class="hero__content">
           <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span> Abdul Ahad Ikkeri <span class="divider-dot" aria-hidden="true">/</span> Third-year CSE · PA College of Engineering</p>
 
+          <p class="log-prompt" aria-hidden="true"><span class="log-prompt__ps">ahad@portfolio ~ $</span><span><span data-cmd>git commit -m "I build things that ship."</span><i class="log-caret"></i></span></p>
+
           <h1 class="hero__title" id="hero-title">
-            <span class="line">I build things</span>
-            <span class="line">that <em>ship</em>.</span>
+            <span class="line"><span>I build things </span></span>
+            <span class="line"><span>that <em>ship</em>.</span></span>
           </h1>
 
-          <p class="hero__role">
-            <span class="sr-only">Full Stack Developer, AI Prompt Engineer, CSE Student.</span>
-            <span class="hero__role-label" aria-hidden="true">Currently</span>
-            <span class="typed-role" id="typed-role" aria-hidden="true">Full Stack Developer</span>
-            <span class="typed-caret" aria-hidden="true"></span>
+          <p class="log-status">
+            <span class="log-status__ok" aria-hidden="true">✓</span>
+            <span>deployed · ahadikk.github.io · <span data-pushed="ahadikk.github.io" data-day>17 Dec 2026</span></span>
+            <button type="button" data-replay>replay intro</button>
           </p>
 
           <p class="hero__copy">
@@ -340,6 +356,7 @@
                 <p class="deck-card__meta">Author · PowerShell</p>
                 <h2>claude-orchestrate</h2>
                 <p class="deck-card__desc">Claude plans and reviews. Other AI agents write the code, in parallel.</p>
+                <p class="repo-line"><i style="--repo-dot:#5391fe" aria-hidden="true"></i><span>PowerShell</span><span>pushed <span data-pushed="claude-orchestrate">Dec 2026</span></span></p>
                 <a href="projects.html#orchestrate">Case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               </div>
             </article>
@@ -382,6 +399,7 @@
                 <p class="deck-card__meta">Builder · TypeScript</p>
                 <h2>CommitIt</h2>
                 <p class="deck-card__desc">A Git notifier that messages you instead of emailing you.</p>
+                <p class="repo-line"><i style="--repo-dot:#3178c6" aria-hidden="true"></i><span>TypeScript</span><span>pushed <span data-pushed="CommitIt">Nov 2026</span></span></p>
                 <a href="projects.html#commitit">Case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               </div>
             </article>
@@ -430,6 +448,7 @@
                 <p class="deck-card__meta">Contributor · Front end</p>
                 <h2>Syncura</h2>
                 <p class="deck-card__desc">The website front end for an AI-automated ICU model system.</p>
+                <p class="repo-line"><i aria-hidden="true"></i><span>Front end</span><span>repo updated <span data-pushed="SynCura">Dec 2026</span></span></p>
                 <a href="projects.html#syncura">Case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               </div>
             </article>
@@ -480,6 +499,7 @@
                 <p class="deck-card__meta">Builder · Hardware</p>
                 <h2>Custom drone</h2>
                 <p class="deck-card__desc">A drone I put together from scratch and integrated end to end.</p>
+                <p class="repo-line"><i style="--repo-dot:var(--ember)" aria-hidden="true"></i><span>Hardware build</span></p>
                 <a href="projects.html#drone">Case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               </div>
             </article>
@@ -495,7 +515,8 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="work-title">
+    <section class="section log-section" aria-labelledby="work-title">
+      <div class="container" style="position:absolute;inset:0;pointer-events:none;left:50%;translate:-50% 0" aria-hidden="true"><div class="log-rail" aria-hidden="true"><i></i></div><span class="log-dot" aria-hidden="true"></span></div>
       <div class="container">
         <div class="home-section-head" data-reveal>
           <h2 id="work-title">Selected work</h2>
@@ -527,7 +548,8 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="practice-title">
+    <section class="section log-section" aria-labelledby="practice-title">
+      <div class="container" style="position:absolute;inset:0;pointer-events:none;left:50%;translate:-50% 0" aria-hidden="true"><div class="log-rail" aria-hidden="true"><i></i></div><span class="log-dot" aria-hidden="true"></span></div>
       <div class="container">
         <div class="home-section-head" data-reveal>
           <h2 id="practice-title">What I do</h2>
@@ -550,7 +572,8 @@
       </div>
     </section>
 
-    <section class="section--tight" aria-labelledby="current-title">
+    <section class="section--tight log-section" aria-labelledby="current-title">
+      <div class="container" style="position:absolute;inset:0;pointer-events:none;left:50%;translate:-50% 0" aria-hidden="true"><div class="log-rail" aria-hidden="true"><i></i></div><span class="log-dot" aria-hidden="true"></span></div>
       <div class="container">
         <h2 class="sr-only" id="current-title">Currently</h2>
         <div class="currently-strip" data-reveal>
@@ -565,11 +588,13 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="cta-title">
+    <section class="section log-section log-section--head" aria-labelledby="cta-title">
+      <div class="container" style="position:absolute;inset:0;pointer-events:none;left:50%;translate:-50% 0" aria-hidden="true"><div class="log-rail" aria-hidden="true"><i></i></div><span class="log-dot" aria-hidden="true"></span></div>
       <div class="container">
         <div class="home-cta" data-reveal>
           <div class="home-cta__grid">
             <div>
+              <p class="log-label">HEAD → available for internships</p>
               <h2 id="cta-title">Get in touch</h2>
               <p>I'm looking for an internship. If you have one, or you want help with a website or an event, send me a message.</p>
             </div>
@@ -640,7 +665,8 @@
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/animations.js" defer></script>
-    <script src="js/home.js" defer></script>
+    <script src="js/home-log.js" defer></script>
+  <script src="js/home.js" defer></script>
 
 </body>
 </html>
