@@ -17,6 +17,10 @@
     var originalLabel = $submitLabel.text();
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+    if (/^https?:\/\//.test(profile.formspreeEndpoint || "")) {
+      $form.find("[data-pr-note]").text("Sends the message straight to my inbox.");
+    }
+
     function isPlaceholder(value) {
       return typeof value === "string" && PLACEHOLDER.test(value);
     }
@@ -58,7 +62,7 @@
       } else if (id === "email" && !emailPattern.test(value)) {
         message = "Please enter a valid email address, e.g. name@example.com.";
       } else if (id === "subject" && value.length < 3) {
-        message = "Give your message a short subject (at least 3 characters).";
+        message = "Give it a short title (at least 3 characters).";
       } else if (id === "message" && value.length < 10) {
         message = "Tell me a little more — at least 10 characters.";
       }
@@ -140,6 +144,7 @@
             $form.find("[data-validate]").each(function () {
               setError($(this), "");
             });
+            $form.addClass("is-merged").find("[data-pr-state]").text("Merged");
             setStatus("Message sent. Thanks — I'll get back to you as soon as I can.", "success");
             window.AAI.toast("Message sent");
           })
@@ -171,7 +176,7 @@
           "&body=" +
           encodeURIComponent(body);
         setStatus(
-          "Your email app should open with the message ready. Send it from there — or copy the email address in the sidebar.",
+          "Your draft should now be open in your email app. Send it from there — or copy the email address in the sidebar.",
           "info"
         );
         return;

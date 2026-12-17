@@ -23,7 +23,7 @@ A static, multi-page portfolio built for a college assignment and for real inter
 | Resume | `resume.html` | ATS-friendly on-screen resume + one-page A4 print stylesheet + PDF download |
 | Projects | `projects.html` | jQuery filters, four case-study cards, accessible `<dialog>` write-ups |
 | Skills | `skills.html` | Evidence-based groups: frontend, AI, tools, backend and cybersecurity |
-| Achievements | `achievements.html` | Certifications, GitHub Pull Shark, event leadership timeline |
+| Achievements | `achievements.html` | Certifications and event leadership, laid out as releases |
 | Contact | `contact.html` | Validated form, Formspree / mailto fallback, copy-email toast, social links |
 | 404 | `404.html` | Playful “this commit doesn’t exist” page for GitHub Pages |
 
@@ -35,17 +35,15 @@ The site is **plain HTML5, CSS3, JavaScript and jQuery** — no React, no build 
 
 - **Multi-page sharing model** — fixed glass navigation, active-page state, footer navigation, relative paths for GitHub Pages project sites.
 - **Hover-latching nav pill** — the highlight slides to whichever header label is hovered or focused, then returns to the actual active page.
-- **Morphing cursor** — over the header nav, the cursor ring transforms into a compact pill while the dot stays visible; it never disappears.
-- **Interactive ambient background** — animated teal/ember/mint gradient orbs in both themes, plus pointer-reactive light and a slow autonomous drift; static under reduced-motion.
-- **Smart preloader** — a direct open or refresh gets the full AA mark + name intro; internal page switches show the AA mark only.
-- **Ctrl/Cmd + K quick jump** — a command palette for every page, resume download, theme toggle, copy-email and social links.
+- **The site is a commit history** — typed `git commit` intro and branch line on the homepage, projects as repositories, skills as a `git diff`, activities as releases, bio-data with `whoami`, contact as a pull request, and a 404 that prints a git error.
+- **Ctrl/Cmd + K quick jump** — a command palette for every page, resume download, theme toggle, copy-email and social links, plus terminal-style commands such as `git log`, `whoami` and `sudo hire ahad`.
 - **Resume that prints** — real text (no image), standard headings, one-page A4 `@media print` output. Download button uses `assets/resume/Abdul-Ahad-Ikkeri-Resume.pdf`.
 - **Bio-data done properly** — `<table>`, `<dl>`, `<fieldset>`, `<address>`, `<time>`, a vertical education timeline and a declaration.
 - **jQuery project filter** — All / Web / AI / Hardware / Tools, live counts and an `aria-live` result.
 - **Accessible case-study dialogs** — native `<dialog>`, focus return, Esc/backdrop close, deep links like `projects.html#commitit`.
 - **Contact form** — inline validation, `aria-invalid`, `aria-describedby`, keyboard-friendly errors, Formspree post or `mailto:` fallback.
 - **Theme system** — dark-first identity with a full light theme. First visit follows `prefers-color-scheme`; the toggle is saved in `localStorage`; the theme is applied before first paint to prevent a flash.
-- **Motion with a safety net** — preloader, GSAP reveals, a commit intro, a scroll-drawn branch line, a git-diff skills reveal, timeline draw, card tilt, magnetic buttons, page transitions. All disabled or reduced under `prefers-reduced-motion`; content has a visibility fallback.
+- **Motion with a safety net** — GSAP reveals, a commit intro, a scroll-drawn branch line, a git-diff skills reveal, timeline draw, page transitions. All disabled or reduced under `prefers-reduced-motion`; content has a visibility fallback.
 - **Print / share / SEO** — A4 print CSS, designed `og.png` 1200×630, favicon, web manifest, `sitemap.xml`, `robots.txt`, JSON-LD `Person`, canonical URLs.
 - **Accessibility** — skip link, one `h1` per page, correct heading order, visible focus, labelled fields, 4.5:1 contrast, no keyboard traps. Audit: axe 0 issues; Lighthouse Accessibility 100.
 
@@ -357,7 +355,7 @@ If Netlify is your primary URL, update all canonical/OG/sitemap URLs from `ahadi
 - All form fields have visible labels and explicit error connections.
 - Focus-visible outlines; no focus traps. The native dialog handles focus.
 - Colour contrast: all text checked at 4.5:1 or better in both themes (axe: 0 violations).
-- `prefers-reduced-motion: reduce` disables the preloader, cursor, parallax, float, reveals and page transitions; all content is instantly visible.
+- `prefers-reduced-motion: reduce` disables the intro, deck autoplay, reveals and page transitions; all content is instantly visible.
 - No content is permanently hidden behind JavaScript: reveal animations have a viewport failsafe, and the site is usable with JavaScript off (navigation and content still render; interactive form/filter controls degrade).
 
 ### Performance
@@ -388,7 +386,7 @@ On the first visit the site follows the operating system’s `prefers-color-sche
 | “Bio-data” | `about.html` | `<table>` personal record, `<dl>` quick facts, `<fieldset>` declaration, education timeline |
 | “Relevant HTML elements” | All pages | `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, `time`, `address`, `dl`, `table`, `fieldset` |
 | “Appropriate styling with CSS” | `css/*.css` | 7 CSS modules, tokens, responsive layout, dark/light themes, print CSS |
-| “jQuery / JavaScript” | `js/*.js` + local vendor libs | Theme persistence, mobile nav, project filter, dialog, form validation, copy-email toast, counters, typing, scroll reveals |
+| “jQuery / JavaScript” | `js/*.js` + local vendor libs | Theme persistence, mobile nav, project filter, dialog, form validation, copy-email toast, project deck, scroll reveals |
 | “Host on a cloud platform” | Section 8–9 | GitHub Pages primary; Netlify backup; exact steps and verification checklist |
 | Extra: accessibility | All pages | Skip link, landmarks, labels, contrast, reduced motion; axe 0 |
 | Extra: SEO/share | All pages | Meta, canonical, OG/Twitter, JSON-LD, sitemap, robots, designed `og.png` |
@@ -398,19 +396,19 @@ On the first visit the site follows the operating system’s `prefers-color-sche
 
 ## 13. Two-minute demo script
 
-**0:00 — Home.** “This is my portfolio. I’m a third-year CSE student at PA College of Engineering, positioning myself as a Full Stack Developer and AI Prompt Engineer. The hero uses a typewriter effect, and these counters show only four projects, two certifications and four events — all true.” Toggle the theme and point out that it is remembered.
+**0:00 — Home.** “This is my portfolio. I’m a third-year CSE student at PA College of Engineering. The idea is that the site is my commit history: it opens by committing the headline, and a branch line draws as I scroll, with my four projects branching off it.” Click **replay intro**, then toggle the theme and point out that it is remembered.
 
 **0:20 — Bio-Data.** Open Bio-Data. “This is the formal record: a real table, a quick-facts definition list, a declaration fieldset, and an education timeline from IIS Jubail to PA College of Engineering. The CGPA values are 8.2 and 8.0.”
 
 **0:40 — Resume.** Open Resume. “The resume is real text, single column and ATS-friendly: Summary, Education and Certifications, Technical Skills, Projects, an Experience section ready for my first internship, and Leadership. The print stylesheet turns it into one A4 page.” Click Print briefly, or show the downloaded PDF.
 
-**1:00 — Projects.** Open Projects. Click **AI** and explain the jQuery filter and live result count. Open **CommitIt** and walk through problem → approach → stack → my role → outcome. “For Syncura I’m explicit that I was the front-end contributor, not the owner; the repo belongs to the team. claude-orchestrate is my Claude Code plugin, and the drone is the hardware project.”
+**1:00 — Projects.** Open Projects. Each card is laid out as a repository. Click **AI** and explain the jQuery filter, which reads like `git checkout`. Open **Syncura**: “This was a team project. My part was the alert system, including a bug where the critical siren never played, and a filter so one noisy reading can’t cause a false alarm.” Scroll to the commits, which link to GitHub.
 
 **1:30 — Skills.** Open Skills. “I did not invent percentages. Each skill is labelled Shipped, Certified, Taught, Used or In progress, with the evidence beside it. It is laid out as a git diff, and the counts are calculated from the page itself.”
 
-**1:45 — Achievements.** Open Activities. “IEEE Week 2026 — eight event formats plus the Counter Strike tournament, the 30 Days Coding Challenge, EmbedThon registration, and a two-hour Gen-AI workshop.”
+**1:45 — Achievements.** Open Activities. They are laid out as releases; the unfinished certification is marked as a pre-release. “IEEE Week 2026 — eight event formats plus the Counter Strike tournament, the 30 Days Coding Challenge, EmbedThon registration, and a two-hour Gen-AI workshop.”
 
-**1:55 — Contact/404.** Open Contact. “The form validates inline and has a Formspree endpoint plus a mailto fallback.” Submit empty to show inline errors, then mention the copy-email toast. Open a missing URL to show the custom 404.
+**1:55 — Contact/404.** Open Contact. “It’s laid out as a pull request. The form validates inline, and opens a draft in the visitor’s email app until I connect Formspree.” Submit empty to show inline errors. Then open a missing URL like `/projetcs` on the hosted site: the 404 prints a git error and suggests the right page.
 
 **Close:** “It’s HTML, CSS, jQuery and GSAP, deployed as static files on GitHub Pages — no framework or build step.”
 
@@ -437,10 +435,10 @@ On the first visit the site follows the operating system’s `prefers-color-sche
    It is the single source of personal data. `profile-render.js` fills `[data-profile]` text and `[data-link]` URLs, marks any remaining `[[placeholders]]`, and shows the placeholder warning. That means email, phone, address, social links and the optional photo update across all pages from one file.
 
 7. **How do the animations avoid blocking content?**
-   Motion only runs after GSAP and ScrollTrigger are available. Reveals have a viewport failsafe, reduced-motion users get everything instantly, and the preloader automatically fades even without JavaScript. Content is never dependent on an animation completing.
+   Motion only runs after GSAP and ScrollTrigger are available. Reveals have a viewport failsafe, and reduced-motion users get everything instantly. Content is never dependent on an animation completing.
 
 8. **How would you deploy this and what would you change later?**
-   Push the static folder to GitHub Pages (or drag it to Netlify). Relative paths and `.nojekyll` keep it portable; `404.html` gives the custom error page. Later I would add a real backend for the form, and replace the evidence labels with numeric skill levels only after I can defend them.
+   Push the static folder to GitHub Pages (or drag it to Netlify). Relative paths and `.nojekyll` keep it portable; `404.html` gives the custom error page. (The 404 page uses root-absolute paths, so it assumes the site is served from the domain root, as on a GitHub user site or Netlify.) Later I would add a real backend for the form, and replace the evidence labels with numeric skill levels only after I can defend them.
 
 ---
 

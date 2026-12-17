@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/git-pages.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 
@@ -320,7 +321,8 @@
           </div>
 
           <form class="contact-form" id="contact-form" novalidate>
-            <h2>Send a message.</h2>
+            <h2>Open a pull request.</h2>
+            <p class="pr-head" aria-hidden="true">base: <b>main</b> &larr; compare: <b>your-message</b><span class="pr-head__state" data-pr-state>Draft</span></p>
             <p class="muted" style="margin-top:8px;font-size:var(--step--1);line-height:1.65">A few details, and I'll take it from there. Every field below is required.</p>
             <noscript><p class="callout" style="margin-top:14px">JavaScript is off, so this form cannot validate or send. Please use the email or LinkedIn details above instead.</p></noscript>
 
@@ -338,12 +340,12 @@
                   <p class="field-error" id="email-error"></p>
                 </div>
                 <div class="field field--full">
-                  <label for="subject">Subject <span>Required</span></label>
+                  <label for="subject">Title <span>Required</span></label>
                   <input type="text" id="subject" name="subject" autocomplete="off" placeholder="Internship, project, or a question" data-validate aria-describedby="subject-error" required>
                   <p class="field-error" id="subject-error"></p>
                 </div>
                 <div class="field field--full">
-                  <label for="message">Message <span>Required</span></label>
+                  <label for="message">Description <span>Required</span></label>
                   <textarea id="message" name="message" rows="6" placeholder="Tell me what you're building or what you need help with." data-validate aria-describedby="message-error" required></textarea>
                   <p class="field-error" id="message-error"></p>
                 </div>
@@ -357,9 +359,9 @@
             </fieldset>
 
             <div class="form-foot">
-              <p>This form validates in the browser. No data is stored on this website.</p>
+              <p>This form validates in the browser. No data is stored on this website.<span class="pr-note" data-pr-note>Opens your email app with the message ready to send.</span></p>
               <button class="btn btn--primary" type="submit">
-                <span class="btn__label">Send message</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span class="btn__label">Open pull request</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
               </button>
             </div>
 

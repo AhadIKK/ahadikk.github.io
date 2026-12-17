@@ -616,6 +616,26 @@
     var commandInput = document.getElementById("command-input");
     var commandList = document.getElementById("command-list");
     var commandEmpty = document.getElementById("command-empty");
+    /* Terminal-style shortcuts, added here once instead of in all eight pages. */
+    var rootPath = document.body.getAttribute("data-page") === "404" ? "/" : "";
+    [
+      ["sudo hire ahad", "contact.html", "Permission granted. Opens contact"],
+      ["whoami", "about.html", "Bio-data"],
+      ["git log", "projects.html", "Everything I've built"],
+      ["git diff", "skills.html", "What I know and what I'm learning"],
+      ["git tag", "achievements.html", "Events and certifications"]
+    ].forEach(function (entry) {
+      var item = document.createElement("a");
+      item.className = "command-item command-item--cli";
+      item.href = rootPath + entry[1];
+      item.setAttribute("data-command", "");
+      item.setAttribute("data-keywords", entry[0]);
+      item.innerHTML = '<span class="command-item__icon" aria-hidden="true">$</span><span class="command-item__copy"><strong></strong><small></small></span><span class="command-item__type">Command</span>';
+      item.querySelector("strong").textContent = entry[0];
+      item.querySelector("small").textContent = entry[2];
+      commandList.appendChild(item);
+    });
+
     var commandItems = Array.prototype.slice.call(commandDialog.querySelectorAll("[data-command]"));
 
     commandItems.forEach(function (item) {
@@ -725,7 +745,7 @@
       window.setTimeout(function () {
         if (action === "resume") {
           var link = document.createElement("a");
-          link.href = profile.resumePdf || "assets/resume/Abdul-Ahad-Ikkeri-Resume.pdf";
+          link.href = rootPath + (profile.resumePdf || "assets/resume/Abdul-Ahad-Ikkeri-Resume.pdf");
           link.setAttribute("download", "");
           document.body.appendChild(link);
           link.click();

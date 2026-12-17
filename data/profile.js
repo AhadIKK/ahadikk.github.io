@@ -17,7 +17,7 @@ window.PROFILE = {
   headline: "I build things that ship.",
   positioning: "Full Stack Developer & AI Prompt Engineer",
   summary:
-    "Third-year Computer Science Engineering student at PA College of Engineering. I build clean, useful software — from CommitIt, a Git notifier that messages you, to the front end of Syncura, an AI-automated ICU system.",
+    "Third-year Computer Science Engineering student at PA College of Engineering. I build clean, useful software — from CommitIt, a Git notifier that messages you, to the alert system in Syncura, an AI-automated ICU system built as a team.",
   availability: "Open to internship opportunities",
 
   /* ---- Personal / Bio-data placeholders ---------------------------------- */

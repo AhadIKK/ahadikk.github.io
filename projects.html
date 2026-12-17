@@ -458,10 +458,10 @@
                 <span class="project-card__year">Front end</span>
               </div>
               <h3>Syncura</h3>
-              <p class="project-card__one-liner">An AI-automated healthcare ICU model system. I contributed the website front end as part of the project team.</p>
+              <p class="project-card__one-liner">An AI-automated ICU monitoring system, built as a team. I built the sound alert system on its dashboard, including the siren that goes off when a bed turns critical.</p>
               <div class="project-card__facts">
-                <div class="project-card__fact"><span>Problem</span><p>Presenting an AI-driven ICU model clearly, in an interface people can actually read.</p></div>
-                <div class="project-card__fact"><span>My role</span><p>Front-end contributor — not the owner. The repository belongs to the team.</p></div>
+                <div class="project-card__fact"><span>Problem</span><p>A bed turning critical has to be noticed, without one noisy reading setting off a false alarm.</p></div>
+                <div class="project-card__fact"><span>My role</span><p>Front-end contributor — alert sounds and critical-bed behaviour. The model and repository belong to the team.</p></div>
               </div>
               <div class="tag-row" style="margin-top:16px">
                 <span class="tag tag--accent">AI healthcare</span>
@@ -591,7 +591,7 @@
         <p class="case-log__cmd">$ git log --oneline <span aria-hidden="true">#</span> a few of my commits</p>
         <ol>
           <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/d2d4be5" target="_blank" rel="noopener noreferrer"><code>d2d4be5</code><span>feat: swarms - many briefs at once, each on its own worker and model</span></a></li>
-          <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/48b5014" target="_blank" rel="noopener noreferrer"><code>48b5014</code><span>feat: /orchestrate:models test; free defaults from tested models</span></a></li>
+          <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/ddefcdd" target="_blank" rel="noopener noreferrer"><code>ddefcdd</code><span>fix: reused process ids no longer count as a live worker; faster tests</span></a></li>
           <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/d1a76c2" target="_blank" rel="noopener noreferrer"><code>d1a76c2</code><span>feat: sessions page for every worker in every project</span></a></li>
           <li><a href="https://github.com/AhadIKK/claude-orchestrate/commit/2389fc5" target="_blank" rel="noopener noreferrer"><code>2389fc5</code><span>feat: /orchestrate:models shows and switches worker models</span></a></li>
         </ol>
@@ -621,12 +621,12 @@
       </div>
       <div>
         <h3>Outcome</h3>
-        <p>Shipped as a public TypeScript repository at github.com/AhadIKK/CommitIt. The build sits alongside my GitHub Pull Shark achievement — earned for pull-request activity, not as a user metric for this project.</p>
+        <p>Shipped as a public TypeScript repository at github.com/AhadIKK/CommitIt.</p>
       </div>
       <div class="case-log">
         <p class="case-log__cmd">$ git log --oneline <span aria-hidden="true">#</span> a few of my commits</p>
         <ol>
-          <li><a href="https://github.com/AhadIKK/CommitIt/commit/86ed8b2" target="_blank" rel="noopener noreferrer"><code>86ed8b2</code><span>Replace bottom-left theme controls with top-right 3-way switcher (day/night/follow device)</span></a></li>
+          <li><a href="https://github.com/AhadIKK/CommitIt/commit/8942143" target="_blank" rel="noopener noreferrer"><code>8942143</code><span>Stop recording failed Telegram sends as delivered</span></a></li>
           <li><a href="https://github.com/AhadIKK/CommitIt/commit/7500fb4" target="_blank" rel="noopener noreferrer"><code>7500fb4</code><span>Make the dashboard work on phones and tablets</span></a></li>
           <li><a href="https://github.com/AhadIKK/CommitIt/commit/ca047be" target="_blank" rel="noopener noreferrer"><code>ca047be</code><span>Make a secret alert read like an incident</span></a></li>
           <li><a href="https://github.com/AhadIKK/CommitIt/commit/2033c33" target="_blank" rel="noopener noreferrer"><code>2033c33</code><span>Scan the diff, not just the commit message</span></a></li>
@@ -641,19 +641,28 @@
     <template id="case-syncura">
       <div>
         <h3>Overview</h3>
-        <p>Syncura is an AI-automated healthcare ICU model system. I worked on the website front end as a contributor to the team project.</p>
+        <p>Syncura is an AI-automated healthcare ICU model system, built as a team. On its React dashboard I built the sound alerts: what someone watching the dashboard hears and sees when a patient's risk score climbs.</p>
       </div>
       <div class="case-grid">
-        <div class="case-panel"><span class="case-panel__label">The problem</span><p>An AI model for ICU contexts is only useful if its output can be presented clearly on the web. The front end has to make a complex system legible without overclaiming what it does.</p></div>
-        <div class="case-panel"><span class="case-panel__label">The approach</span><p>Contributed to the team's website front end: page structure, interface layout and the presentation layer around the AI-driven ICU model.</p></div>
+        <div class="case-panel"><span class="case-panel__label">The problem</span><p>A risk score on a screen only helps if someone is looking at it. A bed that turns critical has to get attention, but an alarm that fires on one noisy reading teaches people to ignore it.</p></div>
+        <div class="case-panel"><span class="case-panel__label">The approach</span><p>Separate cues for warning and critical, a toggle to control them, and a siren that waits for a second critical reading in a row before it sounds. The red alert card still appears immediately.</p></div>
+      </div>
+      <div>
+        <h3>What I did</h3>
+        <ul class="case-list">
+          <li>Built the sound alert system, with warning and critical cues and an on/off toggle.</li>
+          <li>Found why the critical siren never played: alerts were keyed per bed, so warning &rarr; critical looked like the same alert. Alerts now fire when severity rises.</li>
+          <li>Got the siren past browser autoplay blocking, and added an escalating glow on critical beds.</li>
+          <li>Added the two-reading persistence filter against false alarms, with automated tests.</li>
+        </ul>
       </div>
       <div class="case-grid">
-        <div class="case-panel"><span class="case-panel__label">Stack</span><div class="tag-row"><span class="tag tag--accent">Web front end</span><span class="tag">AI healthcare</span></div></div>
+        <div class="case-panel"><span class="case-panel__label">Stack</span><div class="tag-row"><span class="tag tag--accent">React</span><span class="tag">Front end</span><span class="tag">AI healthcare</span></div></div>
         <div class="case-panel"><span class="case-panel__label">My role</span><p>Front-end contributor. I did not own the AI model or the overall project — credit belongs to the team.</p></div>
       </div>
       <div>
         <h3>Outcome</h3>
-        <p>The source is public in the team repository. I'm careful here: this is a team build, and my contribution is the front end. No invented clinical claims or metrics.</p>
+        <p>The work is in the public team repository, and the commits below link to it. This is a student team build: I make no claims about clinical use.</p>
       </div>
       <div class="case-log">
         <p class="case-log__cmd">$ git log --oneline <span aria-hidden="true">#</span> a few of my commits</p>

@@ -424,3 +424,27 @@ html:not(.js) .deck-card + .deck-card,
     justify-self: start;
   }
 }
+
+/* terminal-style entries in the Ctrl K palette */
+.command-item--cli .command-item__icon,
+.command-item--cli strong {
+  font-family: var(--font-mono);
+}
+
+.command-item--cli .command-item__icon {
+  color: var(--accent);
+}
+
+/* footer availability pill: one line, not squeezed by .footer-brand p */
+.footer-brand .footer-status {
+  width: fit-content;
+  max-width: 100%;
+  gap: 11px;
+  padding: 9px 15px 9px 14px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.footer-status .status-dot {
+  flex: none;
+}
