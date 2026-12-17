@@ -247,3 +247,180 @@ h2 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- Project deck -------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --deck-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --deck-shadow: 0 16px 36px rgba(53, 56, 47, 0.16);
+}
+
+.hero__stage.deck {
+  display: block;
+  width: min(100%, 430px);
+  justify-self: center;
+  padding-top: 44px;
+}
+
+.deck__cards {
+  display: grid;
+  touch-action: pan-y;
+}
+
+.deck-card {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--deck-shadow);
+  transform-origin: 50% 100%;
+}
+
+html:not(.js) .deck-card + .deck-card,
+.deck.is-static .deck-card + .deck-card,
+.deck.is-static .deck__controls {
+  display: none;
+}
+
+.deck-card__art {
+  aspect-ratio: 16 / 10;
+  background: #081112;
+  border-bottom: 1px solid var(--line);
+}
+
+.deck-card__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.deck-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 22px 20px;
+}
+
+.deck-card__meta {
+  color: var(--faint);
+  font-size: var(--step--2);
+}
+
+.deck-card__body h2 {
+  margin-top: 4px;
+  font-size: var(--step-2);
+}
+
+.deck-card__desc {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.deck-card__body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--accent);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.deck-card__body a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.deck-card__body a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.deck__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.deck__count {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.deck__count b {
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.deck__progress {
+  flex: 1;
+  height: 2px;
+  margin: 0 6px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.deck__progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.deck__controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.deck__controls button[hidden] {
+  display: none;
+}
+
+.deck__controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.deck__controls button svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---- Work list: hovering one row quiets the others ----------------------- */
+.work-list li {
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .work-list:hover li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__stage.deck {
+    width: calc(100% - 28px);
+    justify-self: start;
+  }
+}
