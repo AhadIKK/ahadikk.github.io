@@ -1,0 +1,249 @@
+/* ==========================================================================
+   polish.css — the current look, layered over the base styles.
+   Flat surfaces, solid hairlines, modest radii, no decorative effects.
+   ========================================================================== */
+
+:root {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --section-y: clamp(56px, 6.5vw, 96px);
+}
+
+:root,
+[data-theme="dark"] {
+  --shadow-card: none;
+  --shadow-lift: none;
+  --glow: none;
+}
+
+[data-theme="light"] {
+  --shadow-card: none;
+  --shadow-lift: none;
+  --glow: none;
+}
+
+h1,
+h2 {
+  font-stretch: 85%;
+  letter-spacing: -0.03em;
+}
+
+.hero__title {
+  font-stretch: 90%;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+}
+
+/* Labels: sentence case in the body font, no decorative rule. */
+.eyebrow,
+.hero__eyebrow,
+.hero__role-label {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.eyebrow::before,
+.eyebrow::after,
+.hero__eyebrow .status-dot,
+.typed-caret,
+.hero__title em::after,
+.bento-card__index,
+.event-card__index,
+.home-cta::before,
+.bento-card--feature::after {
+  display: none !important;
+}
+
+.status-dot::before,
+.status-dot::after {
+  animation: none !important;
+}
+
+.status-dot {
+  box-shadow: none !important;
+}
+
+/* Cards: one flat style. Hover changes the border and nothing else. */
+.bento-card,
+.featured-card,
+.project-card,
+.cert-card,
+.event-card,
+.skill-group,
+.contact-card,
+.commit-card,
+.home-cta,
+.cert-card--progress,
+.skill-group--backend,
+.skill-group--security {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.bento-card:hover,
+.featured-card:hover,
+.project-card:hover,
+.cert-card:hover,
+.event-card:hover,
+.commit-card:hover {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn,
+.btn:hover {
+  box-shadow: none;
+}
+
+.btn {
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Home ---------------------------------------------------------------- */
+.hero {
+  min-height: 0;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.hero__shell {
+  min-height: 0;
+}
+
+.hero__stage {
+  min-height: 0;
+}
+
+.commit-card {
+  border-radius: var(--radius-xl);
+  transform: none;
+  animation: none;
+}
+
+.commit-card:hover {
+  transform: none;
+}
+
+.hero__role {
+  margin-top: 22px;
+}
+
+.home-section-head {
+  align-items: baseline;
+  margin-bottom: 26px;
+}
+
+.home-section-head h2 {
+  max-width: none;
+  margin-top: 0;
+  font-size: var(--step-3);
+}
+
+.work-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.work-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.work-list a {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.5fr) minmax(150px, 0.6fr);
+  gap: 8px 28px;
+  align-items: baseline;
+  padding: 24px 0;
+}
+
+.work-list__name {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-stretch: 85%;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.work-list a:hover .work-list__name,
+.work-list a:focus-visible .work-list__name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.work-list__desc {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.work-list__meta {
+  color: var(--faint);
+  font-size: var(--step--1);
+  text-align: right;
+}
+
+.practice-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(24px, 4vw, 52px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.practice-list h3 {
+  font-size: var(--step-1);
+}
+
+.practice-list p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.7;
+}
+
+.currently-strip__label {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-cta {
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.home-cta h2 {
+  margin-top: 0;
+  font-size: var(--step-3);
+}
+
+/* Four projects sit better as a 2 x 2 than as 3 + 1. */
+@media (min-width: 981px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .work-list a {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 0;
+  }
+
+  .work-list__meta {
+    text-align: left;
+  }
+
+  .practice-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

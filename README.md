@@ -21,7 +21,7 @@ A static, multi-page portfolio built for a college assignment and for real inter
 | Home | `index.html` | Animated hero, positioning, true stats, selected work, social proof |
 | Bio-Data | `about.html` | Formal `<table>` record, quick facts, personal story, education timeline, declaration |
 | Resume | `resume.html` | ATS-friendly on-screen resume + one-page A4 print stylesheet + PDF download |
-| Projects | `projects.html` | jQuery filters, three case-study cards, accessible `<dialog>` write-ups |
+| Projects | `projects.html` | jQuery filters, four case-study cards, accessible `<dialog>` write-ups |
 | Skills | `skills.html` | Evidence-based groups: frontend, AI, tools, backend and cybersecurity |
 | Achievements | `achievements.html` | Certifications, GitHub Pull Shark, event leadership timeline |
 | Contact | `contact.html` | Validated form, Formspree / mailto fallback, copy-email toast, social links |
@@ -398,13 +398,13 @@ On the first visit the site follows the operating system’s `prefers-color-sche
 
 ## 13. Two-minute demo script
 
-**0:00 — Home.** “This is my portfolio. I’m a third-year CSE student at PA College of Engineering, positioning myself as a Full Stack Developer and AI Prompt Engineer. The hero uses a typewriter effect, and these counters show only three projects, two certifications and four events — all true.” Toggle the theme and point out that it is remembered.
+**0:00 — Home.** “This is my portfolio. I’m a third-year CSE student at PA College of Engineering, positioning myself as a Full Stack Developer and AI Prompt Engineer. The hero uses a typewriter effect, and these counters show only four projects, two certifications and four events — all true.” Toggle the theme and point out that it is remembered.
 
 **0:20 — Bio-Data.** Open Bio-Data. “This is the formal record: a real table, a quick-facts definition list, a declaration fieldset, and an education timeline from IIS Jubail to PA College of Engineering. The CGPA values are 8.2 and 8.0.”
 
 **0:40 — Resume.** Open Resume. “The resume is real text, single column and ATS-friendly: Summary, Education and Certifications, Technical Skills, Projects, an Experience section ready for my first internship, and Leadership. The print stylesheet turns it into one A4 page.” Click Print briefly, or show the downloaded PDF.
 
-**1:00 — Projects.** Open Projects. Click **AI** and explain the jQuery filter and live result count. Open **CommitIt** and walk through problem → approach → stack → my role → outcome. “For Syncura I’m explicit that I was the front-end contributor, not the owner; the repo belongs to the team. The drone is the hardware project.”
+**1:00 — Projects.** Open Projects. Click **AI** and explain the jQuery filter and live result count. Open **CommitIt** and walk through problem → approach → stack → my role → outcome. “For Syncura I’m explicit that I was the front-end contributor, not the owner; the repo belongs to the team. claude-orchestrate is my Claude Code plugin, and the drone is the hardware project.”
 
 **1:30 — Skills.** Open Skills. “I did not invent percentages. Each skill is labelled Shipped, Certified, Taught, Used or In progress, with the evidence beside it. The meters animate as evidence signals.”
 

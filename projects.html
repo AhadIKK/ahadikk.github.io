@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects & Case Studies — Abdul Ahad Ikkeri</title>
-  <meta name="description" content="CommitIt, Syncura and a custom-built drone: problem, approach, stack, my role and honest outcomes. Filter by web, AI, hardware or tools.">
+  <meta name="description" content="CommitIt, claude-orchestrate, Syncura and a custom-built drone: problem, approach, stack, my role and honest outcomes. Filter by web, AI, hardware or tools.">
   <meta name="author" content="Abdul Ahad Ikkeri">
   <meta name="theme-color" content="#0b0e10">
   <meta name="color-scheme" content="dark light">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Abdul Ahad Ikkeri — Portfolio">
   <meta property="og:title" content="Projects & Case Studies — Abdul Ahad Ikkeri">
-  <meta property="og:description" content="CommitIt, Syncura and a custom-built drone: problem, approach, stack, my role and honest outcomes. Filter by web, AI, hardware or tools.">
+  <meta property="og:description" content="CommitIt, claude-orchestrate, Syncura and a custom-built drone: problem, approach, stack, my role and honest outcomes. Filter by web, AI, hardware or tools.">
   <meta property="og:url" content="https://ahadikk.github.io/projects.html">
   <meta property="og:image" content="https://ahadikk.github.io/og.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Abdul Ahad Ikkeri — Full Stack Developer and AI Prompt Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects & Case Studies — Abdul Ahad Ikkeri">
-  <meta name="twitter:description" content="CommitIt, Syncura and a custom-built drone: problem, approach, stack, my role and honest outcomes. Filter by web, AI, hardware or tools.">
+  <meta name="twitter:description" content="CommitIt, claude-orchestrate, Syncura and a custom-built drone: problem, approach, stack, my role and honest outcomes. Filter by web, AI, hardware or tools.">
   <meta name="twitter:image" content="https://ahadikk.github.io/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/polish.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 
@@ -81,26 +82,7 @@
 <body data-page="projects">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="ambient" aria-hidden="true">
-    <span class="ambient__orb ambient__orb--teal"></span>
-    <span class="ambient__orb ambient__orb--ember"></span>
-    <span class="ambient__orb ambient__orb--mint"></span>
-    <span class="ambient__spot"></span>
-  </div>
 
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <svg class="preloader__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect width="64" height="64" rx="18" fill="#30E3B4"/>
-          <path d="M7 47 L19 19 L31 47" fill="none" stroke="#04251D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.5 37 H25.5" fill="none" stroke="#04251D" stroke-width="4" stroke-linecap="round"/>
-          <path d="M33 47 L45 19 L57 47" fill="none" stroke="#04251D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M38.5 37 H51.5" fill="none" stroke="#04251D" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-      <span class="preloader__word">Abdul Ahad Ikkeri</span>
-      <span class="preloader__bar"><span></span></span>
-    </div>
-  </div>
 
   <div class="page-transition" aria-hidden="true">
     <svg class="page-transition__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -112,8 +94,6 @@
         </svg>
   </div>
 
-  <div class="cursor cursor-dot" aria-hidden="true"></div>
-  <div class="cursor cursor-ring" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
   <header class="site-header" id="site-header">
@@ -151,7 +131,7 @@
           <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
           <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm nav-cta" href="contact.html" data-magnetic>
+        <a class="btn btn--primary btn--sm nav-cta" href="contact.html">
           Let's talk <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -211,9 +191,9 @@
         <span class="command-item__copy"><strong>Resume</strong><small>On-screen ATS resume and print view</small></span>
         <span class="command-item__type">Page</span>
       </a>
-      <a class="command-item" href="projects.html" data-command data-keywords="projects work case studies commitit syncura drone">
+      <a class="command-item" href="projects.html" data-command data-keywords="projects work case studies commitit orchestrate syncura drone">
         <span class="command-item__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span>
-        <span class="command-item__copy"><strong>Projects</strong><small>CommitIt, Syncura and the drone</small></span>
+        <span class="command-item__copy"><strong>Projects</strong><small>CommitIt, claude-orchestrate and more</small></span>
         <span class="command-item__type">Page</span>
       </a>
       <a class="command-item" href="skills.html" data-command data-keywords="skills toolkit stack frontend ai tools">
@@ -274,15 +254,15 @@
           <div>
             <span class="eyebrow">Projects / 03</span>
             <h1 id="page-title">Case studies, not screenshots.</h1>
-            <p class="page-hero__copy">Three projects, each with the problem, the build, my role and the honest outcome. Filter by discipline, then open a full case study.</p>
+            <p class="page-hero__copy">Four projects, each with the problem, the build, my role and the honest outcome. Filter by discipline, then open a full case study.</p>
           </div>
           <div class="page-hero__aside">
-            <div class="page-meta"><span>Total</span><span>03 projects</span></div>
+            <div class="page-meta"><span>Total</span><span>04 projects</span></div>
             <div class="page-meta"><span>Disciplines</span><span>Web · AI · Hardware</span></div>
             <div class="page-meta"><span>Rule</span><span>No invented metrics</span></div>
           </div>
         </div>
-        <p class="projects-note" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg> I list three projects because I've built three projects. No filler, no concept work pretending to be shipped, no numbers I can't point to.</p>
+        <p class="projects-note" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg> I only list projects I've actually built. No filler, no concept work pretending to be shipped, no numbers I can't point to.</p>
       </div>
     </section>
 
@@ -298,16 +278,16 @@
 
         <div class="filter-bar js-only" role="group" aria-label="Filter projects by discipline">
           <div class="filter-group">
-            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">3</span></button>
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">4</span></button>
             <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web <span class="filter-count">2</span></button>
-            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI <span class="filter-count">1</span></button>
+            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI <span class="filter-count">2</span></button>
             <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware <span class="filter-count">1</span></button>
-            <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Tools <span class="filter-count">1</span></button>
+            <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Tools <span class="filter-count">2</span></button>
           </div>
         </div>
 
         <div class="project-grid">
-          <article class="project-card project-card--featured" id="commitit" data-project-card data-categories="web tools" data-tilt data-reveal>
+          <article class="project-card project-card--featured" id="commitit" data-project-card data-categories="web tools" data-reveal>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Stylised CommitIt commit graph and chat notification">
             <defs>
@@ -365,13 +345,66 @@
               <div class="project-card__foot">
                 <button class="btn btn--secondary btn--sm js-only" type="button" data-case data-project="commitit" data-title="CommitIt" data-kicker="Web · Tools · TypeScript">Read case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                 <div class="project-card__links">
+                  <a class="card-link" href="https://commitit-web.vercel.app" target="_blank" rel="noopener noreferrer">Live <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
                   <a class="card-link" data-link="commitit" href="https://github.com/AhadIKK/CommitIt" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="project-card" id="syncura" data-project-card data-categories="web ai" data-tilt data-reveal>
+          <article class="project-card" id="orchestrate" data-project-card data-categories="ai tools" data-reveal>
+            <div class="project-art">
+              <svg viewBox="0 0 640 400" role="img" aria-label="Diagram of one advisor agent directing three worker agents">
+            <rect width="640" height="400" fill="#081112"/>
+            <circle cx="320" cy="190" r="190" fill="#30e3b4" opacity=".06"/>
+            <path d="M320 142V205M320 205H150V258M320 205V258M320 205H490V258" fill="none" stroke="#30e3b4" stroke-width="2" stroke-dasharray="5 7" opacity=".65"/>
+            <rect x="240" y="66" width="160" height="76" rx="22" fill="#0d191a" stroke="#7cf7d4" stroke-width="1.5"/>
+            <circle cx="280" cy="104" r="14" fill="#ff8c61"/>
+            <rect x="308" y="92" width="62" height="6" rx="3" fill="#ffffff" opacity=".18"/>
+            <rect x="308" y="110" width="42" height="5" rx="2.5" fill="#30e3b4" opacity=".55"/>
+            <g fill="#0d191a" stroke="#2a4743">
+              <rect x="84" y="258" width="132" height="84" rx="20"/>
+              <rect x="254" y="258" width="132" height="84" rx="20"/>
+              <rect x="424" y="258" width="132" height="84" rx="20"/>
+            </g>
+            <g fill="#081112" stroke="#30e3b4" stroke-width="2.5">
+              <circle cx="120" cy="300" r="11"/><circle cx="290" cy="300" r="11"/><circle cx="460" cy="300" r="11"/>
+            </g>
+            <g fill="#ffffff" opacity=".13">
+              <rect x="145" y="289" width="48" height="5" rx="2.5"/><rect x="145" y="304" width="32" height="5" rx="2.5"/>
+              <rect x="315" y="289" width="48" height="5" rx="2.5"/><rect x="315" y="304" width="32" height="5" rx="2.5"/>
+              <rect x="485" y="289" width="48" height="5" rx="2.5"/><rect x="485" y="304" width="32" height="5" rx="2.5"/>
+            </g>
+          </svg>
+              <span class="project-art__label"><i aria-hidden="true"></i> New · open source</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__topline">
+                <span class="project-card__category">AI · Tools</span>
+                <span class="project-card__year">PowerShell</span>
+              </div>
+              <h3>claude-orchestrate</h3>
+              <p class="project-card__one-liner">A Claude Code plugin that makes Claude the advisor: it plans and reviews, while Antigravity and OpenCode agents do the building in parallel.</p>
+              <div class="project-card__facts">
+                <div class="project-card__fact"><span>Problem</span><p>Most multi-agent setups make the most expensive model do everything, including the routine work.</p></div>
+                <div class="project-card__fact"><span>My role</span><p>Builder &mdash; author of the plugin and its public, MIT-licensed repository.</p></div>
+              </div>
+              <div class="tag-row" style="margin-top:16px">
+                <span class="tag tag--accent">Claude Code</span>
+                <span class="tag">PowerShell</span>
+                <span class="tag">AI agents</span>
+                <span class="tag">Open source</span>
+              </div>
+              <div class="project-card__foot">
+                <button class="btn btn--secondary btn--sm js-only" type="button" data-case data-project="orchestrate" data-title="claude-orchestrate" data-kicker="AI · Tools · PowerShell">Read case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <div class="project-card__links">
+                  <a class="card-link" href="https://github.com/AhadIKK/claude-orchestrate" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="syncura" data-project-card data-categories="web ai" data-reveal>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Stylised ICU monitor waveform interface">
             <defs>
@@ -440,7 +473,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="drone" data-project-card data-categories="hardware" data-tilt data-reveal>
+          <article class="project-card" id="drone" data-project-card data-categories="hardware" data-reveal>
             <div class="project-art">
               <svg viewBox="0 0 640 400" role="img" aria-label="Top-down technical drawing of a custom-built drone">
             <defs>
@@ -526,6 +559,30 @@
       </div>
       <div class="case-dialog__body" id="case-content"></div>
     </dialog>
+
+    <template id="case-orchestrate">
+      <div>
+        <h3>Overview</h3>
+        <p>claude-orchestrate is a plugin for Claude Code. Claude breaks a job into tasks, writes a brief for each one and reviews the results, while worker agents such as Antigravity and OpenCode do the building in parallel.</p>
+      </div>
+      <div class="case-grid">
+        <div class="case-panel"><span class="case-panel__label">The problem</span><p>Reading code, writing boilerplate and running tests burn most of the tokens, and they don't all need the most expensive model.</p></div>
+        <div class="case-panel"><span class="case-panel__label">The approach</span><p>Give each worker a scoped brief with a test command, then verify independently: run the check and flag any file changed outside the task's scope.</p></div>
+      </div>
+      <div>
+        <h3>What it does</h3>
+        <ul class="case-list">
+          <li>Runs several worker agents at once, optionally in isolated git worktrees.</li>
+          <li>Verifies each result with its own test command and a scope audit.</li>
+          <li>Detects stalled or crashed workers and retries them.</li>
+          <li>Ships 12 slash commands, a live dashboard and an automated test suite.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where it is today</h3>
+        <p>Public and MIT-licensed. Developed and tested on Windows; macOS and Linux support is still experimental.</p>
+      </div>
+    </template>
 
     <template id="case-commitit">
       <div>

@@ -58,9 +58,9 @@ window.PROFILE = {
   /* ---- True counts used in the animated stat band ------------------------- */
   stats: [
     {
-      value: 3,
+      value: 4,
       label: "Projects built",
-      note: "CommitIt · Syncura · Drone"
+      note: "CommitIt · Orchestrate · Syncura · Drone"
     },
     {
       value: 2,

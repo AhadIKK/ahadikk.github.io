@@ -61,8 +61,7 @@
       .from(".hero__copy", { y: 18, autoAlpha: 0, duration: 0.65 }, "-=0.5")
       .from(".hero__actions .btn", { y: 16, autoAlpha: 0, stagger: 0.08, duration: 0.55 }, "-=0.42")
       .from(".hero__proof", { y: 12, autoAlpha: 0, duration: 0.55 }, "-=0.38")
-      .from(".hero__stage", { y: 30, autoAlpha: 0, duration: 1 }, "-=0.7")
-      .from(".float-card", { scale: 0.9, autoAlpha: 0, stagger: 0.1, duration: 0.55 }, "-=0.45");
+      .from(".hero__stage", { y: 30, autoAlpha: 0, duration: 1 }, "-=0.7");
   }
 
   /* ---- Scroll reveals --------------------------------------------------- */
@@ -186,20 +185,6 @@
         }
       });
     });
-
-    /* ---- Gentle hero parallax ------------------------------------------- */
-    if (window.innerWidth > 760) {
-      gsap.to(".hero__stage", {
-        yPercent: -6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.8
-        }
-      });
-    }
 
     window.addEventListener("load", function () {
       ScrollTrigger.refresh();
